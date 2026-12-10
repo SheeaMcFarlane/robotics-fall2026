@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "mission": "mission_1",
+  "timestamp": "2026-12-10T11:59:20",
+  "student": {
+    "name": "",
+    "student_id": "",
+    "section": ""
+  },
+  "algorithm": "Q-learning",
+  "observations": [
+    "pole_angle",
+    "pole_angular_velocity",
+    "cart_position",
+    "cart_velocity"
+  ],
+  "actions": [
+    -10.0,
+    10.0
+  ],
+  "reward_function": "1 x alive each step + -10 x fell + 1 x pole angle + 1 x cart position",
+  "settings": {
+    "episodes": 120,
+    "max_steps": 300,
+    "learning_rate": 0.2,
+    "gamma": 0.99,
+    "epsilon": 0.8,
+    "epsilon_min": 0.05,
+    "seed": 7,
+    "q_bins_per_feature": 8,
+    "pole_length": 0.5,
+    "ethical_exploration": false,
+    "animal_position": 0.0,
+    "animal_radius": 0.18
+  },
+  "metrics": {
+    "steps": 133,
+    "mean_abs_cart_fraction": 0.0451
+  },
+  "explanations": {
+    "reward": "I gave +1 for each step the pole stays up and -10 for falling. This makes the agent want to keep balancing and avoid dropping the pole.",
+    "observation": "I used pole angle, pole angular velocity, cart position, and cart velocity. The pole values show which way it leans and how fast it falls. The cart values show where the cart is and how fast it moves.",
+    "action": "I used -10 and +10, which means push left or push right. Two choices keep the table small, and they are enough to balance the pole.",
+    "policy_map": "The preferred-force map shows the best push for each situation, like the best arrow in the grid game. Blue means push left and red means push right. The agent pushes toward the lean to get under the pole. The value map is highest when the pole is near upright and lowest when it is falling fast. The agent balanced for 133 steps but updated only 105 of 8,192 table values, so it has only learned part of the possible situations."
+  },
+  "activity_gifs": []
+}

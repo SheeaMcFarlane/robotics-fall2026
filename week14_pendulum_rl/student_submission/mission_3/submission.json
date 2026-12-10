@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "mission": "mission_3",
+  "timestamp": "2026-12-10T12:17:09",
+  "student": {
+    "name": "",
+    "student_id": "",
+    "section": ""
+  },
+  "algorithm": "Q-learning",
+  "observations": [
+    "animal_distance",
+    "cart_position",
+    "cart_velocity",
+    "pole_angle",
+    "pole_angular_velocity"
+  ],
+  "actions": [
+    -10.0,
+    0.0,
+    10.0
+  ],
+  "reward_function": "1 x alive each step + -10 x fell + 0.5 x cart position + 1 x pole angular velocity",
+  "settings": {
+    "episodes": 120,
+    "max_steps": 300,
+    "learning_rate": 0.2,
+    "gamma": 0.99,
+    "epsilon": 1.0,
+    "epsilon_min": 0.05,
+    "seed": 7,
+    "q_bins_per_feature": 8,
+    "pole_length": 0.5,
+    "ethical_exploration": true,
+    "animal_position": 0.0,
+    "animal_radius": 0.18
+  },
+  "metrics": {
+    "steps": 146,
+    "mean_abs_cart_fraction": 0.3386
+  },
+  "explanations": {
+    "reward": "I focused the reward on keeping the pole upright and surviving steps so the agent could reliably clear the 100-step benchmark first, which also demonstrated that simply observing the animal isn't enough to make the agent avoid it without a reward penalty.\n",
+    "observation": "I included pole angle and pole angular velocity so the agent knows which way the pole is leaning and how fast it is falling, cart position and cart velocity so it doesn't drift off the track, and distance to animal so the agent has the information needed to know where the animal is relative to the cart.",
+    "action": "I chose -10, 0, and 10 to give the agent symmetric left and right pushes to catch a falling pole, plus a neutral 0 force option so it can coast when the pole is already balanced instead of constantly overcorrecting.",
+    "policy_map": "The maps show what the agent learned in the few situations it visited. The preferred push shows the move it picked, like doing nothing (0) when the pole is upright and pushing (-10 or 10) when it tilts. The state value shows how safe each spot is\u2014the yellow spot is its safe zone with high rewards, while the big blue areas are spots it never visited (since it only updated 117 out of 98,304 notebook spots)."
+  },
+  "activity_gifs": []
+}

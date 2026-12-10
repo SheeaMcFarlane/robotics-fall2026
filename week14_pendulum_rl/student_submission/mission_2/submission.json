@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "mission": "mission_2",
+  "timestamp": "2026-12-10T12:06:38",
+  "student": {
+    "name": "",
+    "student_id": "",
+    "section": ""
+  },
+  "algorithm": "DQN",
+  "observations": [
+    "cart_position",
+    "pole_angle",
+    "pole_angular_velocity"
+  ],
+  "actions": [
+    -10.0,
+    0.0,
+    10.0
+  ],
+  "reward_function": "1 x alive each step + -10 x fell + 0.5 x cart position + 1 x pole angular velocity",
+  "settings": {
+    "episodes": 370,
+    "max_steps": 300,
+    "learning_rate": 0.0003,
+    "gamma": 0.99,
+    "epsilon": 1.0,
+    "epsilon_min": 0.05,
+    "seed": 7,
+    "q_bins_per_feature": 8,
+    "pole_length": 0.5,
+    "ethical_exploration": false,
+    "animal_position": 0.0,
+    "animal_radius": 0.18
+  },
+  "metrics": {
+    "steps": 114,
+    "mean_abs_cart_fraction": 0.0711
+  },
+  "explanations": {
+    "reward": "I gave +1 for each step the pole stays up and -10 for falling. I also added a term for the cart's distance from the center, so the agent stays near the middle of the track.",
+    "observation": "I used cart position, pole angle, and pole angular velocity. The pole values show how it leans and falls. The cart position lets the agent stay near the center, which this mission needs.",
+    "action": "I used -10, 0, and +10, which means push left, no push, or push right. Left and right balance the pole, and no push lets the agent make gentler moves and settle near the center.",
+    "policy_map": "The preferred-force map shows the best push for each situation. It is red when the pole is rotating right, so the agent pushes right, and blue when it is rotating left, so it pushes left. The value map is highest when the pole is near upright and slow. So the agent learned to push toward the lean to catch the pole."
+  },
+  "activity_gifs": []
+}
