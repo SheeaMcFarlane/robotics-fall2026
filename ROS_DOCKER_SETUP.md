@@ -7,9 +7,9 @@ Set this environment up **once** and reuse it for every ROS-based lab:
 - Week 6: SLAM and mapping
 - Week 8: computer vision and learned perception
 - Week 9: planning and navigation
-- Week 11: HRI evaluation
+- Week 11: voice interaction and shared control
 
-Weeks 4, 5, 10, 12, and 14 are self-contained Python labs and do not require this container.
+Weeks 4, 5, 10, 12, and 14 are self-contained Python labs and do not require ROS. Lab 9 in `week10_foundation_models` and Lab 11 in `week12_responsible_robotics` also support the standard course launcher, which runs their Python guides in the existing container without a ROS workspace build. For example, on Windows run `powershell -ExecutionPolicy Bypass -File .\scripts\ros_course.ps1 lab week12_responsible_robotics`. On macOS or Linux run `bash scripts/ros_course.sh lab week12_responsible_robotics`. Both use http://localhost:8501.
 
 ## What the container provides
 
