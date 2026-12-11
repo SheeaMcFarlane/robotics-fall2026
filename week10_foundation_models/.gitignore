@@ -3,4 +3,7 @@
 __pycache__/
 .pytest_cache/
 runtime/
+student_submission/*
+!student_submission/
+!student_submission/**
 
